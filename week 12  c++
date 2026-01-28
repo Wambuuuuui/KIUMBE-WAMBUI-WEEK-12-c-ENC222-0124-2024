@@ -1,0 +1,82 @@
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+/* Student Class */
+class Student {
+public:
+    string regNo;
+    string name;
+
+    Student(string r, string n) {
+        regNo = r;
+        name = n;
+    }
+
+    void display() {
+        cout << "Reg No: " << regNo << ", Name: " << name << endl;
+    }
+};
+
+/* Course Class */
+class Course {
+public:
+    string courseCode;
+    string courseName;
+
+    Course(string c, string n) {
+        courseCode = c;
+        courseName = n;
+    }
+};
+
+/* Department Class (ASSOCIATION with Student) */
+class Department {
+private:
+    vector<Student*> students;
+
+public:
+    string deptName;
+
+    Department(string d) {
+        deptName = d;
+    }
+
+    void addStudent(Student* s) {
+        students.push_back(s);
+    }
+
+    void showStudents() {
+        cout << "Department: " << deptName << endl;
+        for (auto s : students) {
+            s->display();
+        }
+    }
+};
+
+/* RegistrationSystem Class (DEPENDENCY on Course) */
+class RegistrationSystem {
+public:
+    void registerStudent(Student& s, Course& c) {
+        cout << s.name << " registered for " << c.courseName << endl;
+    }
+};
+
+/* Main Function */
+int main() {
+    Student s1("CS001", "Abby");
+    Student s2("CS002", "Brian");
+
+    Department cs("Computer Science");
+    cs.addStudent(&s1);
+    cs.addStudent(&s2);
+
+    Course oop("CSC201", "Object Oriented Programming");
+
+    RegistrationSystem reg;
+    reg.registerStudent(s1, oop);
+
+    cs.showStudents();
+    return 0;
+}
